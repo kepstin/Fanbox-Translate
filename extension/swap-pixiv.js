@@ -1,4 +1,4 @@
-// Fanbox Translate — pixiv.net (experimental), runs in the page context at start-up.
+// Fanbox Translate — pixiv.net, runs in the page context at start-up.
 // pixiv.net is a Next.js app: the interface language comes in __NEXT_DATA__ ("lang":"ja")
 // and, during in-app navigation, in /_next/data/…json files. The app receives "en" instead,
 // only in this browser: the profile setting on the server stays Japanese.

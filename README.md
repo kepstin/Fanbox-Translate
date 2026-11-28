@@ -20,7 +20,7 @@ Fanbox Translate keeps your profile Japanese on pixiv's side and shows the inter
 ## Features
 
 - **Official English on pixivFANBOX**, including every creator page
-- **Official English on pixiv.net**, settings included *(experimental)*
+- **Official English on pixiv.net**, settings included
 - **Curated dictionary** for pixivcoban and other Japanese-only text
 - **Profile protection**: prevents English from being saved as your profile language, and locks the language and country/region menus on pixiv settings
 - **Warning** if your FANBOX profile language is ever no longer Japanese
@@ -58,7 +58,7 @@ Click the extension icon to open the popup.
 | **FANBOX: Official English** | Shows FANBOX with pixiv's English translations (recommended) |
 | **FANBOX: Dictionary only** | Keeps FANBOX in Japanese and translates only known phrases |
 | **FANBOX: Off** | FANBOX exactly as the site serves it |
-| **pixiv.net in official English** | Same as above, for pixiv.net *(experimental)* |
+| **pixiv.net in official English** | Same as above, for pixiv.net |
 | **Translate other pixiv pages** | Dictionary translation on other pixiv sites |
 | **Translate pixivcoban** | Dictionary translation on the pixivcoban pages |
 | **Protect profile language & region** | Keeps your profile Japanese / Japan (recommended: leave it on) |
@@ -87,7 +87,7 @@ That's normal for any extension installed outside the Chrome Web Store.
 
 ## Disclaimer
 
-Not affiliated with or endorsed by pixiv Inc. pixiv, pixivFANBOX and pixivcoban are trademarks of pixiv Inc.
+Unofficial project. Not affiliated with or endorsed by pixiv Inc. pixiv, pixivFANBOX and pixivcoban are trademarks of pixiv Inc. Use at your own risk.
 
 ## License
 
