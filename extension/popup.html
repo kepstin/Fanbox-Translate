@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fanbox Translate</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="28" height="28">
+    <div>
+      <h1>Fanbox Translate</h1>
+      <p class="sub">Official English, Japanese profile</p>
+    </div>
+  </header>
+
+  <section>
+    <h2>FANBOX</h2>
+    <label class="opt"><input type="radio" name="mode" value="official">
+      <span><b>Official English</b><small>Uses pixiv's own translations, as if you picked English</small></span></label>
+    <label class="opt"><input type="radio" name="mode" value="dictionary">
+      <span><b>Dictionary only</b><small>The site stays Japanese; only known phrases are translated</small></span></label>
+    <label class="opt"><input type="radio" name="mode" value="off">
+      <span><b>Off</b><small>FANBOX exactly as the site serves it</small></span></label>
+  </section>
+
+  <section class="switches">
+    <h2>pixiv</h2>
+    <label class="switch">
+      <span class="label">pixiv.net in official English <em class="tag">experimental</em></span>
+      <input type="checkbox" id="pixivOfficial" role="switch"><span class="track"></span>
+    </label>
+    <label class="switch">
+      <span class="label">Translate other pixiv pages</span>
+      <input type="checkbox" id="pixivDict" role="switch"><span class="track"></span>
+    </label>
+    <label class="switch">
+      <span class="label">Translate pixivcoban</span>
+      <input type="checkbox" id="cobanDict" role="switch"><span class="track"></span>
+    </label>
+    <label class="switch">
+      <span class="label">Protect profile language &amp; region</span>
+      <input type="checkbox" id="protectLang" role="switch"><span class="track"></span>
+    </label>
+    <p class="hint note">Keep your pixiv profile set to Japanese / Japan: that is what makes pixivcoban available on FANBOX. The English interface exists only in your browser.</p>
+  </section>
+
+  <p id="status" role="status"></p>
+  <p class="disclaimer">Unofficial extension. Not affiliated with or endorsed by pixiv Inc. pixiv, pixivFANBOX and pixivcoban are trademarks of pixiv Inc.</p>
+  <script src="popup.js"></script>
+</body>
+</html>
