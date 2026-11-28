@@ -32,8 +32,6 @@ Fanbox Translate keeps your profile Japanese on pixiv's side and shows the inter
 
 ## Installation
 
-Fanbox Translate is not on the Chrome Web Store: you install it manually. It takes a minute.
-
 1. Go to the [**Releases**](https://github.com/simplychristv/fanbox-translate/releases) page and download the latest `Fanbox-Translate-vX.Y.Z.zip`.
 2. Extract the ZIP. You get a folder called `Fanbox-Translate`. Keep it somewhere permanent: Chrome loads the extension from this folder, so deleting or moving it removes the extension.
 3. Open Chrome and go to `chrome://extensions`.
