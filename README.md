@@ -85,7 +85,7 @@ That's normal for any extension installed outside the Chrome Web Store.
 
 ## Disclaimer
 
-Unofficial project. Not affiliated with or endorsed by pixiv Inc. pixiv, pixivFANBOX and pixivcoban are trademarks of pixiv Inc. Use at your own risk.
+This project is not affiliated with or endorsed by pixiv Inc. pixiv, pixivFANBOX and pixivcoban are trademarks of pixiv Inc.
 
 ## License
 
