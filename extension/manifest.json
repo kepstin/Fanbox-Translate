@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Fanbox Translate",
   "short_name": "Fanbox Translate",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shows pixivFANBOX and pixiv in their official English while your profile stays Japanese, so pixivcoban remains available.",
   "minimum_chrome_version": "111",
   "icons": {

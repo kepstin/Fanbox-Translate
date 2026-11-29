@@ -17,6 +17,32 @@ pixivcoban only appears as a payment method on pixivFANBOX when your pixiv profi
 
 Fanbox Translate keeps your profile Japanese on pixiv's side and shows the interface in English **only in your browser**. On FANBOX and pixiv the text is pixiv's own official English, not machine translation. Pages without an official English version, like pixivcoban, are translated with a curated dictionary.
 
+## See it in action
+
+### 1. Pay with pixivcoban, in English
+
+Your profile is Japanese, so FANBOX offers pixivcoban. The extension shows the whole page, payment methods included, in pixiv's official English.
+
+<p align="center">
+  <img src="docs/screenshot-payment.png" width="460" alt="FANBOX payment page in English with pixivcoban selected">
+</p>
+
+### 2. pixivcoban, finally readable
+
+pixivcoban has no complete English version. The built-in dictionary translates what's missing: balance, breakdown, expiration and usage history.
+
+<p align="center">
+  <img src="docs/screenshot-coban.png" width="720" alt="pixivcoban balance page translated into English">
+</p>
+
+### 3. Your real profile stays Japanese
+
+pixiv's settings are in English too, but the extension shows your **real** profile values and locks them, so you can't switch away from Japanese / Japan by mistake and lose pixivcoban.
+
+<p align="center">
+  <img src="docs/screenshot-settings.png" width="720" alt="pixiv settings in English, with language and region locked to Japanese and Japan">
+</p>
+
 ## Features
 
 - **Official English on pixivFANBOX**, including every creator page
@@ -26,11 +52,9 @@ Fanbox Translate keeps your profile Japanese on pixiv's side and shows the inter
 - **Warning** if your FANBOX profile language is ever no longer Japanese
 - No account, no setup, no data collection
 
-<p align="center">
-  <img src="docs/popup.png" width="300" alt="Extension popup">
-</p>
-
 ## Installation
+
+Fanbox Translate is not on the Chrome Web Store: you install it manually. It takes a minute.
 
 1. Go to the [**Releases**](https://github.com/simplychristv/fanbox-translate/releases) page and download the latest `Fanbox-Translate-vX.Y.Z.zip`.
 2. Extract the ZIP. You get a folder called `Fanbox-Translate`. Keep it somewhere permanent: Chrome loads the extension from this folder, so deleting or moving it removes the extension.
@@ -50,6 +74,10 @@ Do not change the language or country/region again while you want to pay with pi
 ## Settings
 
 Click the extension icon to open the popup.
+
+<p align="center">
+  <img src="docs/popup.png" width="300" alt="Extension popup">
+</p>
 
 | Setting | What it does |
 |---|---|
@@ -74,8 +102,8 @@ Fanbox Translate collects **no data**. It has no analytics, no trackers and no s
 **Is my pixiv profile really still Japanese?**
 Yes. The extension only changes what your browser displays. pixivcoban still showing up on FANBOX is the proof. If your profile language ever stops being Japanese, the extension shows a red warning on FANBOX.
 
-**The pixiv settings page says "Japanese" and the menu is greyed out. Why?**
-That's the protection: it shows your real profile language and locks the menu so you can't change it by mistake.
+**On pixiv settings, the language says "Japanese" and I can't change it. Why?**
+That's the protection: it shows your real profile language and locks the menu so you can't change it by mistake. To change it on purpose, turn off "Protect profile language & region" in the popup first.
 
 **Some text is still in Japanese.**
 Images (like banners) can't be translated, and some text has no official English version. Please [open an issue](https://github.com/simplychristv/fanbox-translate/issues) with the Japanese text and the page where you found it.
@@ -85,7 +113,7 @@ That's normal for any extension installed outside the Chrome Web Store.
 
 ## Disclaimer
 
-This project is not affiliated with or endorsed by pixiv Inc. pixiv, pixivFANBOX and pixivcoban are trademarks of pixiv Inc.
+Unofficial project. Not affiliated with or endorsed by pixiv Inc. pixiv, pixivFANBOX and pixivcoban are trademarks of pixiv Inc. Use at your own risk.
 
 ## License
 

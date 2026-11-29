@@ -126,7 +126,8 @@
   function runHooksSoon() {
     if (hookQueued || !pageHooks.length) return;
     hookQueued = true;
-    requestAnimationFrame(() => { hookQueued = false; pageHooks.forEach((f) => f()); });
+    // A short timer (not requestAnimationFrame, which can stall in background tabs).
+    setTimeout(() => { hookQueued = false; pageHooks.forEach((f) => f()); }, 30);
   }
 
   let dictOn = false;
@@ -175,7 +176,16 @@
   // Here it shows the real profile language and is locked together with Country/Region.
 
   const optionValues = (sel) => [...sel.options].map((o) => (o.value || '').toLowerCase());
-  const isLangSelect = (sel) => { const v = optionValues(sel); return v.includes('ja') && v.includes('en'); };
+  // pixiv may use "ja", "ja_JP", "ja-JP"… as values, so match by prefix or by the visible label.
+  const optText = (o) => (o.text || '').trim();
+  const isJaOpt = (o) => /^ja([_-]|$)/i.test(o.value || '') || /^(日本語|japanese)$/i.test(optText(o));
+  const isEnOpt = (o) => /^en([_-]|$)/i.test(o.value || '') || /^english$/i.test(optText(o));
+  const isLangSelect = (sel) => sel.options.length < 40 && [...sel.options].some(isJaOpt) && [...sel.options].some(isEnOpt);
+  function realLangOption(sel, real) {
+    const base = real.toLowerCase().split(/[_-]/)[0];
+    return [...sel.options].find((o) => (o.value || '').toLowerCase().split(/[_-]/)[0] === base)
+      || (base === 'ja' ? [...sel.options].find(isJaOpt) : null);
+  }
   const isRegionSelect = (sel) => {
     const v = optionValues(sel);
     return sel.options.length > 20 && (v.includes('jp') || [...sel.options].some((o) => /^(japan|日本)$/i.test(o.text.trim())));
@@ -184,6 +194,26 @@
     const o = sel.options[sel.selectedIndex];
     return !!o && ((o.value || '').toLowerCase() === 'jp' || /^(japan|日本)$/i.test(o.text.trim()));
   };
+
+  // pixiv hides the real <select> under its own label ("English"), so that label is fixed too.
+  const LANG_LABELS = /^(english|日本語|japanese|한국어|korean|简体中文|繁體中文|中文|chinese.*|ภาษาไทย|thai|bahasa melayu|malay)$/i;
+  function fixLangLabel(sel) {
+    let box = sel.parentElement;
+    for (let i = 0; i < 3 && box; i++, box = box.parentElement) {
+      if (box.querySelectorAll('select').length > 1) break; // never reach the region menu
+      const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      let found = false;
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        if (sel.contains(n)) continue; // the <select>'s own options
+        const t = n.data.trim();
+        if (t && LANG_LABELS.test(t)) {
+          found = true;
+          if (t !== 'Japanese') n.data = n.data.replace(t, 'Japanese');
+        }
+      }
+      if (found) return;
+    }
+  }
 
   function lockSelect(sel, value) {
     if (value != null && sel.value !== value) sel.value = value;
@@ -206,24 +236,34 @@
       'Your real profile is Japanese / Japan: keep it that way so pixivcoban stays available on FANBOX. ' +
       'The English interface exists only in your browser. To change these settings, turn off ' +
       '"Protect profile language & region" in the extension first.'));
-    anchor.insertAdjacentElement('afterend', note);
+    anchor.appendChild(note);
+  }
+
+  // Smallest element containing every locked menu: the note goes at its end, below the menus.
+  function commonParent(els) {
+    let p = els[0].parentElement;
+    while (p && !els.every((e) => p.contains(e))) p = p.parentElement;
+    return p || els[0].parentElement;
   }
 
   function protectSettings() {
     if (!/setting/i.test(location.pathname)) return;
     const real = de.dataset.ftOrigLang || 'ja';
-    let anchor = null;
+    const locked = [];
     for (const sel of document.querySelectorAll('select')) {
       if (isLangSelect(sel)) {
-        const hasReal = optionValues(sel).includes(real.toLowerCase());
-        lockSelect(sel, hasReal ? [...sel.options].find((o) => o.value.toLowerCase() === real.toLowerCase()).value : null);
-        anchor = sel;
+        const opt = realLangOption(sel, real);
+        lockSelect(sel, opt ? opt.value : null);
+        if (opt && /^ja/i.test(opt.value || '')) fixLangLabel(sel);
+        locked.push(sel);
       } else if (isRegionSelect(sel) && isJapanSelected(sel)) {
         lockSelect(sel, null);
-        anchor = sel;
+        locked.push(sel);
       }
     }
-    if (anchor) addLockNote(anchor.closest('div') || anchor);
+    if (!locked.length) return;
+    const box = locked.length > 1 ? commonParent(locked) : locked[0].parentElement.parentElement || locked[0].parentElement;
+    if (box) addLockNote(box);
   }
 
   // ---------- Start ----------
