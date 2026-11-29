@@ -54,8 +54,6 @@ pixiv's settings are in English too, but the extension shows your **real** profi
 
 ## Installation
 
-Fanbox Translate is not on the Chrome Web Store: you install it manually. It takes a minute.
-
 1. Go to the [**Releases**](https://github.com/simplychristv/fanbox-translate/releases) page and download the latest `Fanbox-Translate-vX.Y.Z.zip`.
 2. Extract the ZIP. You get a folder called `Fanbox-Translate`. Keep it somewhere permanent: Chrome loads the extension from this folder, so deleting or moving it removes the extension.
 3. Open Chrome and go to `chrome://extensions`.
@@ -113,7 +111,7 @@ That's normal for any extension installed outside the Chrome Web Store.
 
 ## Disclaimer
 
-Unofficial project. Not affiliated with or endorsed by pixiv Inc. pixiv, pixivFANBOX and pixivcoban are trademarks of pixiv Inc. Use at your own risk.
+This project is not affiliated with or endorsed by pixiv Inc. pixiv, pixivFANBOX and pixivcoban are trademarks of pixiv Inc.
 
 ## License
 
