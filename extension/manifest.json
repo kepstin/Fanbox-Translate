@@ -23,6 +23,14 @@
     "service_worker": "background.js",
     "scripts": ["background.js"]
   },
+  "browser_specific_settings": {
+    "gecko": {
+      "data_collection_permissions": {
+        "required": ["none"]
+      },
+      "id": "{a58ba807-38a7-4ac2-ad67-f3353ccb6f12}"
+    }
+  },
   "permissions": ["storage", "scripting"],
   "host_permissions": [
     "https://*.fanbox.cc/*",
